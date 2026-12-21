@@ -379,7 +379,7 @@ width:calc(min(100cqw - 2 * var(--b),(100cqh - 2 * var(--b)) * var(--ar)) + 2 * 
 .letter p+p{margin-top:20px}
 .letter .lline{margin-top:34px;padding-left:24px;border-left:1px solid var(--gold-d);font:italic 500 27px/1.35 var(--disp);color:var(--gold-d)}
 .letter .sig{margin-top:36px;font-size:14px;line-height:1.5;color:var(--mute)}
-.sig span{display:block;font:italic 500 34px/1.1 var(--disp);color:var(--ink);margin-bottom:6px}
+.sig span{display:block;font:400 60px/1 "Mrs Saint Delafield",var(--disp);color:var(--ink);margin:0 0 4px -3px}
 
 /* about */
 .about{background:var(--stone);padding:88px 0}
@@ -509,7 +509,7 @@ width:calc(min(100cqw - 2 * var(--b),(100cqh - 2 * var(--b)) * var(--ar)) + 2 * 
 .stat dt{font-size:11px;letter-spacing:.1em}
 .letter p{font-size:16.5px}
 .letter .lline{font-size:23px;padding-left:18px}
-.sig span{font-size:30px}
+.sig span{font-size:52px}
 .about{padding:64px 0}
 .agrid{grid-template-columns:1fr;gap:36px}
 .how{padding:0;border-left:0}
