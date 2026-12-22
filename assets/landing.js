@@ -37,8 +37,41 @@ if (tracks.length) {
 const bld = $("#bld"), steps = $$(".step", bld), bstep = $("#bstep"), prog = $$(".prog i", bld);
 const back = $("#back"), next = $("#next"), err = $("#err");
 const F = { town: $("#l-town"), notes: $("#l-notes"), name: $("#l-name"), phone: $("#l-phone") };
-const fresh = () => ({ step: 1, svc: [], items: {}, size: "", when: "", town: "", notes: "", name: "", phone: "", how: "", lang: "", out: "", sent: 0 });
+const fresh = () => ({ step: 1, svc: [], items: {}, size: "", when: "", town: "", notes: "", day: "", time: "", name: "", phone: "", how: "", lang: "", out: "", sent: 0 });
 let st = fresh();
+/* steps: 1 work, 2 details, 3 size and timing, 4 town, 5 the visit day, 6 contact, 7 thank you */
+const DAYSTEP = 5, CONTACT = 6, DONE = 7;
+
+/* the visit calendar (Sir, 2026-12-22): the visitor picks a day and a time of day for Luis's visit.
+   Luis's hours: Monday to Friday 8 am to 5 pm, Saturday 8 am to 1 pm, closed on Sunday and the big holidays.
+   Days run from tomorrow to 8 weeks out, counted in New Jersey time. It is a request: Luis calls to confirm.
+   Once the site is live this can be joined to Luis's own calendar, so taken times drop off (LAUNCH-LIST.md). */
+const D = s => new Date(s + "T12:00:00Z");
+const iso = d => d.toISOString().slice(0, 10);
+const addDays = (s, n) => { const d = D(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+const nyToday = () => {
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    return `${p.year}-${p.month}-${p.day}`;
+  } catch (e) { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+};
+const TODAY = nyToday(), FIRST = addDays(TODAY, 1), LASTDAY = addDays(FIRST, 7 * 8 - 1);
+/* New Year's Day, Memorial Day, July 4, Labor Day, Thanksgiving, Christmas */
+function holiday(s) {
+  const d = D(s), m = d.getUTCMonth() + 1, n = d.getUTCDate(), w = d.getUTCDay();
+  return (m === 1 && n === 1) || (m === 7 && n === 4) || (m === 12 && n === 25) ||
+    (m === 5 && w === 1 && n > 24) || (m === 9 && w === 1 && n < 8) || (m === 11 && w === 4 && n > 21 && n < 29);
+}
+const isDay = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(D(s)) && iso(D(s)) === s;
+const openDay = s => isDay(s) && s >= FIRST && s <= LASTDAY && D(s).getUTCDay() !== 0 && !holiday(s);
+/* time of day: [key, word, hours]. Saturday is mornings only. */
+const TIMES = s => isDay(s) && D(s).getUTCDay() === 6 ? [["am", "Morning", "8 am to 1 pm"]] : [["am", "Morning", "8 am to 12 pm"], ["pm", "Afternoon", "12 to 5 pm"], ["any", "Any time", ""]];
+const fmt = (s, o) => D(s).toLocaleDateString("en-US", Object.assign({ timeZone: "UTC" }, o));
+const dayLong = s => s === "any" ? "Any day" : fmt(s, { weekday: "long", month: "long", day: "numeric" });
+const dayShort = s => s === "any" ? "Any day" : fmt(s, { weekday: "short", month: "short", day: "numeric" });
+const pickedTime = () => TIMES(st.day).find(t => t[0] === st.time);
+const visitShort = () => { if (!st.day) return ""; const t = pickedTime(); return dayShort(st.day) + (t ? ", " + t[1].toLowerCase() : ""); };
+const visitLong = () => { if (!st.day) return ""; const t = pickedTime(); return dayLong(st.day) + (t ? ", " + t[1].toLowerCase() + (t[2] ? ` (${t[2]})` : "") : ""); };
 
 const sorted = () => ORDER.filter(id => st.svc.includes(id));
 const workText = () => sorted().map(id => NAME[id]).join(", ");
@@ -68,14 +101,17 @@ function tidy(d) {
   s.svc.forEach(id => { const l = d.items && d.items[id]; if (Array.isArray(l)) s.items[id] = [...new Set(l.filter(t => (VALID[id] || []).includes(t)))]; });
   ["size", "when", "how", "lang"].forEach(k => { if ((VALID["opt:" + k] || []).includes(d[k])) s[k] = d[k]; });
   s.town = text(d.town, 120); s.notes = text(d.notes, 2000); s.name = text(d.name, 120); s.phone = text(d.phone, 40);
-  s.step = Math.min(6, Math.max(1, Math.floor(+d.step) || 1));
+  s.step = Math.min(DONE, Math.max(1, Math.floor(+d.step) || 1));
+  s.day = d.day === "any" || (s.step === DONE ? isDay(d.day) : openDay(d.day)) ? d.day : "";
+  s.time = s.day && TIMES(s.day).some(t => t[0] === d.time) ? d.time : "";
   s.out = d.out === "sent" || d.out === "wa" ? d.out : "";
   s.sent = +d.sent > 0 ? +d.sent : 0;
   if (!s.svc.length) s.step = 1;
-  if (s.step === 6 && (!s.name.trim() || digits(s.phone).length < 10)) s.step = 5;
+  if (s.step === DONE && (!s.name.trim() || digits(s.phone).length < 10)) s.step = CONTACT;
+  if (s.step > DAYSTEP && s.step < DONE && !(s.day && s.time)) s.step = DAYSTEP;
   return s;
 }
-const filled = () => !!(st.svc.length || st.size || st.when || st.how || st.lang || [st.town, st.notes, st.name, st.phone].some(v => v.trim()));
+const filled = () => !!(st.svc.length || st.size || st.when || st.day || st.how || st.lang || [st.town, st.notes, st.name, st.phone].some(v => v.trim()));
 function persist() {
   const has = filled(), txt = JSON.stringify(Object.assign({}, st, { v: 1, t: Date.now() }));
   let ok = true;
@@ -89,7 +125,7 @@ function persist() {
 const sum = $("#sum"), m0 = $("#m0");
 let last = {};
 function summary() {
-  const rows = [["Work", workText()], ["Details", detailText()], ["Size", st.size], ["Start", st.when], ["Town", st.town.trim()]].filter(r => r[1]);
+  const rows = [["Work", workText()], ["Details", detailText()], ["Size", st.size], ["Start", st.when], ["Town", st.town.trim()], ["Visit", visitShort()]].filter(r => r[1]);
   m0.hidden = rows.length > 0;
   const now = {};
   sum.replaceChildren(...rows.map(([k, v]) => {
@@ -102,6 +138,45 @@ function summary() {
   last = now;
 }
 
+const cal = { d: $("#cal-d"), m: $("#cal-m"), prev: $("#cal-prev"), next: $("#cal-next"), t: $("#cal-t"), tw: $("#q-time-w"), any: $("#anyday"), hint: $("#cal-hint") };
+const CAL_HINT = cal.hint ? cal.hint.textContent : "";
+const monthOf = s => s.slice(0, 7);
+const moveMonth = (m, k) => { const d = D(m + "-01"); d.setUTCMonth(d.getUTCMonth() + k); return iso(d).slice(0, 7); };
+let calMonth = monthOf(FIRST), drawnMonth = "", drawnTimes = null;
+function drawCal() {
+  if (!cal.d) return;
+  if (calMonth !== drawnMonth) {
+    const first = calMonth + "-01", f = D(first);
+    const days = new Date(Date.UTC(f.getUTCFullYear(), f.getUTCMonth() + 1, 0)).getUTCDate();
+    cal.m.textContent = fmt(first, { month: "long", year: "numeric" });
+    const cells = [];
+    for (let i = 0; i < f.getUTCDay(); i++) cells.push(document.createElement("span"));
+    for (let n = 1; n <= days; n++) {
+      const s = `${calMonth}-${String(n).padStart(2, "0")}`, b = document.createElement("button"), ok = openDay(s);
+      b.type = "button"; b.textContent = n; b.dataset.day = s; b.disabled = !ok;
+      b.setAttribute("aria-label", dayLong(s) + (ok ? "" : ", not open"));
+      if (s === TODAY) b.classList.add("today");
+      cells.push(b);
+    }
+    cal.d.replaceChildren(...cells);
+    cal.prev.disabled = calMonth <= monthOf(FIRST);
+    cal.next.disabled = calMonth >= monthOf(LASTDAY);
+    drawnMonth = calMonth;
+  }
+  $$("button", cal.d).forEach(b => b.setAttribute("aria-pressed", st.day === b.dataset.day));
+  cal.any.setAttribute("aria-pressed", st.day === "any");
+  /* time of day, once a day is picked. Saturday has one choice, so it is picked for them. */
+  const list = st.day ? TIMES(st.day) : [];
+  if (list.length === 1) st.time = list[0][0];
+  else if (st.time && !list.some(t => t[0] === st.time)) st.time = "";
+  cal.tw.hidden = !list.length;
+  const sig = list.map(t => t[0] + t[2]).join();
+  if (sig !== drawnTimes) {
+    cal.t.replaceChildren(...list.map(([k, w, h]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.k = "time"; b.dataset.v = k; b.textContent = h ? `${w}, ${h}` : w; return b; }));
+    drawnTimes = sig;
+  }
+}
+
 function render(dir = 0) {
   steps.forEach(s => {
     const on = +s.dataset.s === st.step;
@@ -109,12 +184,13 @@ function render(dir = 0) {
     s.hidden = !on;
     if (on && dir && !RM) { s.classList.remove("enter", "back"); void s.offsetWidth; s.classList.add("enter"); if (dir < 0) s.classList.add("back"); }
   });
-  bld.classList.toggle("ended", st.step === 6);
-  bstep.textContent = st.step < 6 ? `Step ${st.step} of 5` : "All set";
+  drawCal();
+  bld.classList.toggle("ended", st.step === DONE);
+  bstep.textContent = st.step < DONE ? `Step ${st.step} of ${CONTACT}` : "All set";
   prog.forEach((p, i) => p.classList.toggle("on", i < st.step));
-  back.hidden = st.step === 1 || st.step === 6;
-  if (!sending) next.textContent = st.step === 5 ? "Send my request" : "Next";
-  next.classList.toggle("dim", st.step === 1 && !st.svc.length);
+  back.hidden = st.step === 1 || st.step === DONE;
+  if (!sending) next.textContent = st.step === CONTACT ? "Send my request" : "Next";
+  next.classList.toggle("dim", (st.step === 1 && !st.svc.length) || (st.step === DAYSTEP && !(st.day && st.time)));
   $$("[data-svc].tile").forEach(b => b.setAttribute("aria-pressed", st.svc.includes(b.dataset.svc)));
   $$(".card[data-add]").forEach(b => b.setAttribute("aria-pressed", st.svc.includes(b.dataset.add)));
   $$(".grp", bld).forEach(g => { g.hidden = !st.svc.includes(g.dataset.g); });
@@ -131,6 +207,20 @@ function toggleSvc(id) {
 }
 
 bld.addEventListener("click", e => {
+  const day = e.target.closest(".cald button");
+  if (day) {
+    /* Saturday's morning was picked for them: moving to a weekday asks again */
+    if (st.day && TIMES(st.day).length === 1 && TIMES(day.dataset.day).length > 1) st.time = "";
+    st.day = day.dataset.day;
+    if (cal.hint) cal.hint.textContent = CAL_HINT;
+    render();
+    /* on a phone, bring the time question into view */
+    if (!cal.tw.hidden && cal.tw.getBoundingClientRect().bottom > innerHeight - 90) cal.tw.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" });
+    return;
+  }
+  if (e.target.closest("#anyday")) { st.day = st.day === "any" ? "" : "any"; if (cal.hint) cal.hint.textContent = CAL_HINT; render(); return; }
+  const nav = e.target.closest(".calnav");
+  if (nav) { if (!nav.disabled) { calMonth = moveMonth(calMonth, nav.id === "cal-next" ? 1 : -1); drawCal(); } return; }
   const t = e.target.closest(".tile");
   if (t) { toggleSvc(t.dataset.svc); render(); return; }
   const c = e.target.closest(".chips button");
@@ -188,7 +278,7 @@ function show(n, dir) {
 function recap() {
   const rows = [
     ["Work", sorted().map(id => NAME[id] + ((st.items[id] || []).length ? ` (${st.items[id].join(", ")})` : "")).join("; ")],
-    ["Size", st.size], ["Start", st.when], ["Town", st.town.trim()], ["About the job", st.notes.trim()],
+    ["Size", st.size], ["Start", st.when], ["Town", st.town.trim()], ["Visit day", visitLong()], ["About the job", st.notes.trim()],
     ["Name", st.name.trim()], ["Phone", st.phone.trim()], ["Reach me by", st.how], ["Language", st.lang],
   ].filter(r => r[1]);
   $("#recap").replaceChildren(...rows.map(([k, v]) => {
@@ -217,7 +307,7 @@ function payload() {
   return {
     name: st.name.trim(), phone: st.phone.trim(), how: st.how, lang: st.lang,
     work: sorted().map(id => ({ name: NAME[id], details: st.items[id] || [] })),
-    size: st.size, when: st.when, town: st.town.trim(), notes: st.notes.trim(),
+    size: st.size, when: st.when, town: st.town.trim(), notes: st.notes.trim(), day: st.day, time: st.time,
     before: st.sent || 0, extra: hp ? hp.value : "", utm,
   };
 }
@@ -244,7 +334,7 @@ async function send() {
     try { if (typeof window.fbq === "function") window.fbq("track", "Lead"); if (typeof window.gtag === "function") window.gtag("event", "generate_lead"); } catch (e) { /* tracking is optional */ }
   }
   recap();
-  show(6, 1);
+  show(DONE, 1);
   $("#done").focus({ preventScroll: true });
 }
 
@@ -256,7 +346,14 @@ bld.addEventListener("submit", e => {
     if (!RM) h.animate([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 300 });
     return;
   }
-  if (st.step === 5) {
+  if (st.step === DAYSTEP && !(st.day && st.time)) {
+    const h = cal.hint;
+    h.textContent = !st.day ? "Pick a day to keep going, or tap Any day works for me." : "Pick a time to keep going.";
+    if (!RM) h.animate([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 300 });
+    if (st.day && !cal.tw.hidden) cal.tw.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" });
+    return;
+  }
+  if (st.step === CONTACT) {
     const bad = [];
     F.name.setAttribute("aria-invalid", !st.name.trim()); if (!st.name.trim()) bad.push(F.name);
     const okPhone = digits(st.phone).length >= 10;
@@ -293,7 +390,7 @@ document.addEventListener("click", e => {
   if (!c) return;
   const id = c.dataset.add, had = st.svc.includes(id);
   toggleSvc(id);
-  if (!had && st.step === 6) st.step = 2;
+  if (!had && st.step === DONE) st.step = 2;
   render();
   say(had ? `${NAME[id]} taken off your project.` : `${NAME[id]} added to your project.`, true);
 });
@@ -308,6 +405,8 @@ clr.addEventListener("click", () => {
   }
   clearTimeout(clrArm); clrArm = 0; clr.textContent = "Start over";
   st = fresh();
+  calMonth = monthOf(FIRST);
+  if (cal.hint) cal.hint.textContent = CAL_HINT;
   Object.values(F).forEach(el => { el.value = ""; el.removeAttribute("aria-invalid"); });
   err.hidden = true;
   $(".step[data-s='1'] .hint").textContent = "Pick as many as you like.";
@@ -353,7 +452,8 @@ function start(d) {
   }
   if (st.phone) st.phone = phoneShow(phoneDigits(st.phone));
   Object.entries(F).forEach(([k, el]) => { el.value = st[k] || ""; });
-  if (st.step === 6) recap();
+  if (isDay(st.day) && openDay(st.day)) calMonth = monthOf(st.day);
+  if (st.step === DONE) recap();
   render();
   if (note) say("We kept your answers so far.", false);
 }

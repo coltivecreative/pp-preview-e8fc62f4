@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Book a visit | Professional Projects Painting</title>
-<meta name="claude:search" content="A warm dark and ivory landing page for a home painting and remodeling company. Visitors build an estimate request step by step: tap photo tiles for the work, pick details, size, timing and town, then send the request straight to the company (or by WhatsApp if it cannot go through) while a live project summary fills in beside it, and answers are kept as they go. Below are a drag to compare before and after slider of real jobs, what happens next, and service cards that add work to the estimate. Like a contractor quote form or a lead capture page.">
+<meta name="claude:search" content="A warm dark and ivory landing page for a home painting and remodeling company. Visitors build an estimate request step by step: tap photo tiles for the work, pick details, size, timing and town, then pick a day for the visit on a small calendar (Monday to Saturday, morning or afternoon) and send the request straight to the company (or by WhatsApp if it cannot go through) while a live project summary fills in beside it, and answers are kept as they go. Below are a drag to compare before and after slider of real jobs, what happens next, and service cards that add work to the estimate. Like a contractor quote form or a lead capture page.">
 <meta name="description" content="Book a visit with Professional Projects Painting. We see the job first, then give you a free estimate. Home remodeling and painting in New Jersey and New York, based in Boonton, NJ.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/landing.css?v=1f61d6a6">
+<link rel="stylesheet" href="assets/landing.css?v=cb6f57aa">
 <link rel="icon" href="assets/img/logo-360.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Professional Projects Painting","founder":{"@type":"Person","name":"Luis Castillo"},"telephone":"+1-862-297-1213","email":"projectspainter2020@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Boonton","addressRegion":"NJ","postalCode":"07005","addressCountry":"US"},"areaServed":["New Jersey","New York"],"knowsLanguage":["en","es"]}</script>
 </head>
@@ -38,8 +38,8 @@
 <div class="hin">
 <div class="hcopy">
 <p class="eyebrow">Boonton, New Jersey</p>
-<h1>Start your project with a few taps.</h1>
-<p class="sub">Pick the work you need and answer a few quick questions. We will call you back to set up a visit.</p>
+<h1><span>Book a visit.</span> <span>It takes a minute.</span></h1>
+<p class="sub">Pick the work you need and a day that suits you. We will call you to confirm the visit.</p>
 <ul class="facts"><li>Based in Boonton, NJ</li><li>New Jersey and New York</li><li>About 12 years in construction</li><li lang="es">Hablamos español</li></ul>
 <aside class="mine" aria-label="Your project so far">
 <p class="mh">Your project</p>
@@ -49,7 +49,7 @@
 </div>
 
 <form class="bld" id="bld" novalidate aria-labelledby="bstep">
-<div class="bhead"><p class="bstep" id="bstep" aria-live="polite">Step 1 of 5</p><div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="bhead"><p class="bstep" id="bstep" aria-live="polite">Step 1 of 6</p><div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <div class="keep" id="keep" hidden><span class="sv">Saved as you go</span><button type="button" class="clr" id="clr">Start over</button></div>
 
 <div class="step" data-s="1">
@@ -80,6 +80,19 @@
 </div>
 
 <div class="step" data-s="5" hidden>
+<h2>Pick a day for your visit</h2>
+<p class="hint" id="cal-hint">Pick the day that suits you best. We will call to confirm the time.</p>
+<div class="cal" id="cal">
+<div class="calh"><button type="button" class="calnav" id="cal-prev" aria-label="Earlier month">&#8249;</button><p id="cal-m" aria-live="polite"></p><button type="button" class="calnav" id="cal-next" aria-label="Later month">&#8250;</button></div>
+<div class="calw" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+<div class="cald" id="cal-d" role="group" aria-labelledby="cal-m"></div>
+<p class="calk">Open Monday to Saturday. Closed on Sunday.</p>
+</div>
+<button type="button" class="anyday" id="anyday" aria-pressed="false">Any day works for me</button>
+<div class="q" id="q-time-w" hidden><h3 id="q-time">What time works best</h3><div class="opts" id="cal-t" role="group" aria-labelledby="q-time"></div></div>
+</div>
+
+<div class="step" data-s="6" hidden>
 <h2>How we can reach you</h2>
 <p class="hint">We only use this to get back to you about the job. <a href="privacy.html">Privacy policy</a></p>
 <div class="fr">
@@ -92,22 +105,22 @@
 <div class="hp" aria-hidden="true"><label for="l-x">Leave this box empty</label><input id="l-x" name="extra" tabindex="-1" autocomplete="off"></div>
 </div>
 
-<div class="done step" data-s="6" id="done" hidden tabindex="-1">
+<div class="done step" data-s="7" id="done" hidden tabindex="-1">
 <span class="ok" aria-hidden="true"></span>
 <h2>Thank you, <span id="d-name"></span>.</h2>
-<p class="hint" data-v="sent">We got your request. We will get back to you to set up a visit.</p>
-<p class="hint" data-v="wa">Here is your project. Send it to us on WhatsApp and we will get back to you to set up a visit.</p>
+<p class="hint" data-v="sent">We got your request. We will call you to confirm the day and time.</p>
+<p class="hint" data-v="wa">Here is your project. Send it to us on WhatsApp and we will get back to you to confirm the visit.</p>
 <dl class="recap" id="recap"></dl>
 <a class="btn wa soft" id="wap" data-v="sent" href="https://wa.me/18622971213" target="_blank" rel="noopener">Send photos on WhatsApp</a>
 <p class="alt" data-v="sent">Photos of the space help us get ready. Or call us at <a href="tel:+18622971213">(862) 297-1213</a>.</p>
 <a class="btn wa" id="wa" data-v="wa" href="https://wa.me/18622971213" target="_blank" rel="noopener">Send it on WhatsApp</a>
 <p class="alt" data-v="wa">Or call us at <a href="tel:+18622971213">(862) 297-1213</a>.</p>
-<p class="small" data-v="wa">It did not go through from this page. The WhatsApp button opens a message with your details filled in, ready for you to send.</p>
+<p class="small" data-v="wa">Your request did not send from this page. Tap Send it on WhatsApp and your details will already be filled in.</p>
 <button type="button" class="link" id="edit">Change something</button>
 </div>
 
 <div class="bfoot" id="bfoot"><button type="button" class="btn ghost" id="back" hidden>Back</button><button type="submit" class="btn k" id="next">Next</button></div>
-<noscript><p class="hint">To book a visit, call or WhatsApp us at (862) 297-1213.</p></noscript>
+<noscript><p class="hint">To book a visit, call, text or WhatsApp us at (862) 297-1213.</p></noscript>
 </form>
 </div>
 </section>
@@ -135,7 +148,7 @@
 <section class="next" id="next-steps">
 <div class="wrap">
 <div class="sh2"><div><p class="eyebrow d">After you send it</p><h2>What happens next</h2></div></div>
-<ol class="flow"><li><strong>You tell us about the job</strong><span>Pick the work on this page. It only takes a minute.</span></li><li><strong>We call or text you back</strong><span>We go over the job with you and set up a time to come out.</span></li><li><strong>We come out and look</strong><span>We see the space, take measurements and answer your questions.</span></li><li><strong>You get a free estimate</strong><span>We give you a price for the work at no cost, and you decide.</span></li></ol>
+<ol class="flow"><li><strong>You tell us about the job</strong><span>Pick the work on this page. It only takes a minute.</span></li><li><strong>We call or text you back</strong><span>We go over the job with you and confirm the day you picked.</span></li><li><strong>We come out and look</strong><span>We see the space, take measurements and answer your questions.</span></li><li><strong>You get a free estimate</strong><span>We give you a price for the work at no cost, and you decide.</span></li></ol>
 </div>
 </section>
 
@@ -148,7 +161,7 @@
 
 <section class="cta">
 <div class="wrap ctin">
-<div><h2>Tell us about your project.</h2><p>Call or WhatsApp (862) 297-1213. <span lang="es">Hablamos español.</span></p></div>
+<div><h2>Tell us about your project.</h2><p>Call, text or WhatsApp (862) 297-1213. <span lang="es">Hablamos español.</span></p></div>
 <div class="ctab"><a class="btn g" href="#bld" data-go>Book a visit</a><a class="btn o" href="tel:+18622971213">Call (862) 297-1213</a></div>
 </div>
 </section>
@@ -166,6 +179,6 @@
 <div class="mbar" id="mbar" hidden><a class="btn g" href="#bld" data-go>Book a visit</a><a class="btn o" href="tel:+18622971213">Call</a></div>
 
 <script>window.LP={"svc":[{"id":"kitchens","name":"Kitchens"},{"id":"bathrooms","name":"Bathrooms"},{"id":"decks","name":"Decks"},{"id":"floors","name":"Floors"},{"id":"walls","name":"Walls and ceilings"},{"id":"painting","name":"Painting"},{"id":"power-washing","name":"Power washing"},{"id":"finishing","name":"Interior finishing and custom work"}],"ba":["Traditional wood cabinets and beige tile, then painted white with a new stacked-stone backsplash.","A new lumber frame for the stairs, then grey composite treads and white rails."]};</script>
-<script src="assets/landing.js?v=7d845b0e"></script>
+<script src="assets/landing.js?v=f05d45ef"></script>
 </body>
 </html>
