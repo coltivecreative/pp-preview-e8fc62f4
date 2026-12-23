@@ -294,12 +294,16 @@ function recap() {
   /* sent: the thank-you for a request that went through. wa: it did not, so the WhatsApp button carries it */
   const out = st.out || "wa";
   $$("[data-v]", $("#done")).forEach(el => { el.hidden = el.dataset.v !== out; });
+  return { first: $("#d-name").textContent, rows, wap: $("#wap").href };
 }
 
 /* sending: the request goes to Luis by email through the website (/api/visit, see worker/index.js).
    If nothing answers (no signal, or a preview copy of the page with nothing behind it),
    the visitor gets the WhatsApp button with everything filled in instead, so no request is lost. */
 const API = "/api/visit", hp = $("#l-x");
+/* on the website a sent request goes on to its own thank-you page (thank-you.html, 2026-12-23), so the ad tracking
+   can count the lead there, once. The ads landing page has no such page and thanks the visitor in place. */
+const THANKS = bld.dataset.thanks || "";
 let sending = false;
 function payload() {
   const utm = {};
@@ -327,6 +331,15 @@ async function send() {
   sending = false;
   next.disabled = false;
   st.out = ok ? "sent" : "wa";
+  if (ok && THANKS) {
+    st.sent = Date.now();
+    const t = recap();
+    st.step = DONE;
+    render(); /* the thank-you shows here too, so the Back button returns to it */
+    try { sessionStorage.setItem("ppp-thanks", JSON.stringify(t)); } catch (e) { /* the page still thanks them, without the list */ }
+    location.assign(THANKS + "#sent");
+    return;
+  }
   if (ok) {
     st.sent = Date.now();
     /* one place for the ad tracking to count a lead, once it is set up */
