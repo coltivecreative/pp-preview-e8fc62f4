@@ -186,8 +186,7 @@ linear-gradient(180deg,rgba(21,18,15,.7) 0%,rgba(21,18,15,0) 20%)}
 /* Sir, 2026-12-21: licensed and insured, under the Google rating (the HIC number joins it once Sir sends it) */
 .lic{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14.5px;color:#D6CDBF}
 .lic svg{width:19px;height:19px;flex:none;color:var(--gold)}
-/* the NJ HIC number sits on its own line under 'Licensed and insured · Free estimates' (2026-12-22) */
-.lic small{display:block;margin-top:3px;font-size:13px;color:var(--sand)}
+.lic small{margin-left:6px;font-size:13px;color:var(--sand)}
 .lic .ldot{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--gold);margin:0 10px;vertical-align:middle;position:relative;top:-1px}
 .fgrid .hrs span{color:var(--cream)}
 /* Where we work */
