@@ -413,6 +413,11 @@ width:calc(min(100cqw - 2 * var(--b),(100cqh - 2 * var(--b)) * var(--ar)) + 2 * 
 .fgrid li{margin:0 0 12px;color:var(--sand);font-size:15px;line-height:1.45}
 .fgrid a{color:var(--cream)}
 .fgrid a:hover{color:var(--gold)}
+/* Facebook and Instagram under the logo (2026-12-23) */
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fgrid .soc a{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 15px 0 11px;border:1px solid var(--d3);border-radius:3px;font-size:14px;color:var(--cream);transition:border-color .2s,color .2s}
+.fgrid .soc a:hover{border-color:var(--gold);color:var(--gold)}
+.soc svg{width:18px;height:18px;flex:none;color:var(--gold)}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;border-top:1px solid var(--d3);color:var(--sand);font-size:13.5px}
 
 /* full-size photo */
