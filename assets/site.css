@@ -41,7 +41,7 @@ p{margin:0}
 .btn.o:hover{border-color:var(--cream);background:rgba(243,238,230,.06)}
 .btn.k{background:var(--ink);color:var(--paper)}
 .btn.k:hover{background:#3A322B}
-.round{width:42px;height:42px;border-radius:50%;display:inline-grid;place-items:center;font-size:16px;line-height:1;border:1px solid var(--line);background:var(--paper);color:var(--ink);transition:background .2s,border-color .2s}
+.round{width:44px;height:44px;border-radius:50%;display:inline-grid;place-items:center;font-size:16px;line-height:1;border:1px solid var(--line);background:var(--paper);color:var(--ink);transition:background .2s,border-color .2s}
 .round:hover{border-color:var(--ink)}
 
 /* header */
@@ -73,7 +73,7 @@ p{margin:0}
 .sheet .hs{margin-top:4px;color:var(--gold)}
 .top .btn.w{background:transparent;color:var(--gold);border:1px solid rgba(218,194,154,.55)}
 .top .btn.w:hover{background:var(--gold);color:var(--d1);border-color:var(--gold)}
-.menu-b{display:none;align-items:center;gap:10px;height:42px;padding:0 16px;border-radius:3px;border:1px solid rgba(243,238,230,.3);color:var(--cream);font:600 14px/1 var(--body)}
+.menu-b{display:none;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:3px;border:1px solid rgba(243,238,230,.3);color:var(--cream);font:600 14px/1 var(--body)}
 .menu-b i,.menu-b i::before{display:block;width:16px;height:1.5px;background:currentColor;position:relative}
 .menu-b i::before{content:"";position:absolute;top:5px}
 .menu-b i{transform:translateY(-3px)}
@@ -288,7 +288,7 @@ linear-gradient(180deg,rgba(21,18,15,.7) 0%,rgba(21,18,15,0) 20%)}
 .shead p{color:var(--mute);max-width:25em;font-size:15.5px}
 .tabs{position:relative;display:flex;justify-content:space-between;gap:30px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{position:relative;flex:none;padding:16px 0 18px;font:500 15.5px/1 var(--body);color:var(--mute);white-space:nowrap;transition:color .2s}
+.tabs button{position:relative;flex:none;min-width:44px;padding:16px 0 18px;font:500 15.5px/1 var(--body);color:var(--mute);white-space:nowrap;transition:color .2s}
 .tabs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold-d);transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .tabs button:hover{color:var(--ink)}
 .tabs [aria-selected=true]{color:var(--ink)}
@@ -325,7 +325,7 @@ linear-gradient(180deg,rgba(21,18,15,.7) 0%,rgba(21,18,15,0) 20%)}
 .sp :focus-visible{outline-color:var(--gold-d)}
 @media (prefers-reduced-motion:no-preference){.sp[open]{animation:popin .4s cubic-bezier(.2,.7,.2,1)}}
 @keyframes popin{from{opacity:0;transform:translateY(18px) scale(.985)}}
-.proj button{display:inline-flex;align-items:baseline;gap:8px;padding:10px 16px;border-radius:3px;border:1px solid var(--line);background:var(--paper);font:600 14px/1 var(--body);transition:border-color .2s,background .2s,color .2s}
+.proj button{display:inline-flex;align-items:baseline;gap:8px;padding:14px 16px;border-radius:3px;border:1px solid var(--line);background:var(--paper);font:600 14px/1 var(--body);transition:border-color .2s,background .2s,color .2s}
 .proj button:hover{border-color:var(--ink)}
 .proj small{font-weight:500;font-size:12.5px;color:var(--mute)}
 .proj [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -420,7 +420,7 @@ width:calc(min(100cqw - 2 * var(--b),(100cqh - 2 * var(--b)) * var(--ar)) + 2 * 
 .fgrid a:hover{color:var(--gold)}
 /* Facebook and Instagram under the logo (2026-12-23) */
 .soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.fgrid .soc a{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 15px 0 11px;border:1px solid var(--d3);border-radius:3px;font-size:14px;color:var(--cream);transition:border-color .2s,color .2s}
+.fgrid .soc a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 15px 0 11px;border:1px solid var(--d3);border-radius:3px;font-size:14px;color:var(--cream);transition:border-color .2s,color .2s}
 .fgrid .soc a:hover{border-color:var(--gold);color:var(--gold)}
 .soc svg{width:18px;height:18px;flex:none;color:var(--gold)}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;border-top:1px solid var(--d3);color:var(--sand);font-size:13.5px}
@@ -528,6 +528,7 @@ width:calc(min(100cqw - 2 * var(--b),(100cqh - 2 * var(--b)) * var(--ar)) + 2 * 
 .fbtn{margin-top:22px}
 .fgrid{grid-template-columns:1fr;gap:32px}
 .fgrid>div:nth-child(2) ul{columns:2;column-gap:24px}
+.fgrid ul:not(.hrs) li{margin-bottom:22px}
 .fgrid li{break-inside:avoid;overflow-wrap:anywhere}
 .lb figure{padding:60px 12px 90px}
 .lb .pv,.lb .nx{top:auto;bottom:20px;transform:none}
@@ -597,3 +598,57 @@ width:calc(min(100cqw - 2 * var(--b),(100cqh - 2 * var(--b)) * var(--ar)) + 2 * 
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
 @keyframes card{from{opacity:0;transform:translateX(48px)}}
 @keyframes dropin{from{opacity:0;transform:translateY(-18px)}}
+
+/* service pages (2026-12-25, draft for Sir): one page per group of services. Same header, bands and footer as the home
+   page. The opening shows one finished job whole, beside the headline; phones show the photo first. */
+.pills a.cur{color:var(--gold)}
+.pills a.cur::after{transform:scaleX(1)}
+.ptxt>.tl.d{margin:0 0 0 26px;vertical-align:middle}
+.svh{min-height:0}
+.svh::before{display:none}
+.svh .hin{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:64px;padding:150px var(--pad) 84px}
+.svh .hcopy h1{max-width:11em}
+.shot{margin:0;justify-self:end}
+.shot img{width:auto;max-height:min(640px,74svh);border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.svh+.strip{border-top:1px solid var(--d3)}
+.svx{padding:96px 0}
+.svx+.svx{border-top:1px solid var(--line)}
+.svx .panel{margin-top:0}
+.ptxt h2{font-size:clamp(34px,3vw,44px);line-height:1.08}
+.svr{padding-bottom:96px}
+.svr .revs{margin-top:0;border-top:0;padding-top:88px}
+.faq{--fl:rgba(122,92,48,.24);margin:28px 0 0;border-top:1px solid var(--fl);max-width:36em}
+.faq div{padding:18px 0;border-bottom:1px solid var(--fl)}
+.faq dt{font:600 17px/1.35 var(--ui);color:#3B3027}
+.faq dd{margin:6px 0 0;color:#4E463C;font-size:16px;line-height:1.6}
+.more{background:var(--paper);padding:88px 0 96px;border-top:1px solid var(--line)}
+.more .shead p{max-width:none}
+.mgrid{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.mgrid a{display:block}
+.mgrid .mi{display:block;overflow:hidden;border-radius:6px;box-shadow:0 18px 44px rgba(31,27,23,.14)}
+.mgrid img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mgrid a:hover img{transform:scale(1.03)}
+.mgrid .mt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;font:500 26px/1.15 var(--disp);color:var(--ink)}
+.mgrid .mt::after{content:"\2192";font:500 18px/1 var(--body);color:var(--gold-d);transition:transform .2s}
+.mgrid a:hover .mt::after{transform:translateX(4px)}
+.mgrid small{display:block;margin-top:6px;color:var(--mute);font-size:15px;line-height:1.5}
+@media (max-width:1140px){.svx{padding:72px 0}}
+@media (max-width:860px){
+.ptxt>.tl.d{display:table;margin:18px 0 0}
+.svh .hin{grid-template-columns:1fr;gap:34px;padding:116px var(--pad) 52px}
+.shot{justify-self:center} /* phones: headline and buttons first, so the phone number shows without scrolling (JP page review) */
+.shot img{max-height:56svh;border-radius:4px}
+.svx{padding:56px 0}
+.svr{padding-bottom:64px}
+.svr .revs{padding-top:56px}
+.more{padding:64px 0 72px}
+.mgrid{grid-template-columns:1fr;gap:30px}
+.mgrid img{aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:no-preference){.shot{animation:card 1.1s cubic-bezier(.2,.7,.2,1) .7s both}}
+
+/* bigger tap areas (JP phone check, 2026-12-25): text links get an invisible box 44 px tall around their words, so a
+   thumb finds them easily. Nothing changes in how they look. Footer links on phones are spaced so the boxes do not touch. */
+.tl,.rate,.rsum a,.rvw a,.legal a,.pvm a,.fgrid ul a,.strip a,.quick a{position:relative}
+.tl::before,.rate::before,.rsum a::before,.rvw a::before,.legal a::before,.pvm a::before,.fgrid ul a::before,.strip a::before,.quick a::before{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;margin-top:-22px}
+.ptxt .sh{font-size:12.5px;line-height:1.2}

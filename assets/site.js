@@ -13,8 +13,11 @@ const jumpTop = () => {
   r.style.scrollBehavior = b;
 };
 
-/* every visit and every refresh opens at the top, on Home. The address never keeps a section in it. */
+/* every visit and every refresh opens at the top, on Home. The address never keeps a section in it.
+   2026-12-25: a link from another page (a service page's "Services" goes to index.html#services) still lands on that
+   part once the page has loaded; the address is cleaned the same way. */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+const arrive = location.hash.slice(1);
 if (location.hash) clean();
 jumpTop();
 addEventListener("load", jumpTop);
@@ -78,9 +81,12 @@ if (tracks.length) {
    Scroll back up past a line and it flows in again the next time you come down. A new tab starts fresh. */
 let freshPanel = () => {};
 const svcSec = $("#services");
-if (!RM && svcSec && "IntersectionObserver" in window) {
-  const items = [...$$(".shead .eyebrow, .shead h2, .shead > p, .tabs, .ph3, .pin, .sh, .scope li, .ptxt > .btn, .pmed", svcSec),
-    ...$$(".ftxt > *, .feat .cmp, .revs > .eyebrow, .rsum, .rvw, .cfig, .ctxt > *, .stxt > *, .letter > *")];
+/* the service pages (2026-12-25) flow in the same way: each of their service sections, the questions and the other services */
+const svcScopes = svcSec ? [svcSec] : $$(".svx");
+if (!RM && svcScopes.length && "IntersectionObserver" in window) {
+  const items = [...svcScopes.flatMap(sc => $$(".shead .eyebrow, .shead h2, .shead > p, .tabs, .ph3, .pin, .sh, .scope li, .ptxt > .btn, .ptxt > .tl, .pmed", sc)),
+    ...$$(".ftxt > *, .feat .cmp, .revs > .eyebrow, .rsum, .rvw, .cfig, .ctxt > *, .stxt > *, .letter > *"),
+    ...$$(".svp .faq > div, .svp .how li, .svp .more .shead > *, .svp .mgrid li")];
   items.forEach(el => el.classList.add("rv"));
   document.documentElement.classList.add("rvon");
   /* measured against this page's own window, so it behaves the same inside a frame */
@@ -122,7 +128,7 @@ function pick(k, focus) {
   if (focus) t.focus();
 }
 tabs.forEach((t, i) => t.addEventListener("click", () => pick(i)));
-$(".tabs").addEventListener("keydown", e => {
+$(".tabs")?.addEventListener("keydown", e => {
   const k = tabs.indexOf(document.activeElement);
   if (k < 0) return;
   const n = tabs.length;
@@ -152,6 +158,15 @@ document.addEventListener("click", e => {
   go(tabBar);
 });
 addEventListener("hashchange", () => { route(); clean(); });
+if (arrive) addEventListener("load", () => {
+  const k = ids.indexOf(arrive), el = k > -1 ? tabBar : document.getElementById(arrive);
+  if (!el) return;
+  if (k > -1) pick(k);
+  const r = document.documentElement, b = r.style.scrollBehavior;
+  r.style.scrollBehavior = "auto";
+  el.scrollIntoView({ block: "start" });
+  r.style.scrollBehavior = b;
+});
 
 /* full-size photo */
 const lb = $("#lb"), lbImg = $("img", lb), lbCap = $("figcaption", lb), lbCt = $(".ct", lb);
@@ -325,7 +340,7 @@ if ("IntersectionObserver" in window) {
 
 /* phones: the call, WhatsApp and estimate bar slides up once the opening form is above the screen,
    and steps aside at the contact footer, which has the same buttons */
-const mbar = $("#mbar"), heroForm = $("#estimate"), footCta = $(".fcta");
+const mbar = $("#mbar"), heroForm = $("#estimate") || $("[data-bar]"), footCta = $(".fcta");
 if (mbar && heroForm && footCta) {
   let barFrame = 0;
   const upd = () => {
@@ -391,6 +406,7 @@ if (qa) {
 /* the home estimate form. What the visitor types is saved on their device as they type
    (the same draft the estimate page uses), and "Book my visit" takes it all to estimate.html. */
 const form = $("#estimate"), svcSel = $("#f-service"), saved = $("#saved");
+if (form && svcSel) {
 const KEY = "ppp-estimate", KEEP = 30 * 864e5;
 const FIELDS = { name: "#f-name", phone: "#f-phone", town: "#f-town", notes: "#f-msg" };
 const SVC = new Set($$("option", svcSel).map(o => o.value).filter(v => v && v !== "other"));
@@ -460,6 +476,7 @@ form.addEventListener("submit", e => {
 const H = window.claude?.hot;
 H?.snapshot?.(() => ({ f: Object.fromEntries(Object.entries(FIELDS).map(([k, q]) => [k, $(q).value])), s: svcSel.value }));
 H?.ready?.(d => { if (d && d.f) fill(Object.assign({}, d.f, { svc: d.s ? [d.s] : [] })); });
+}
 
 /* other links on the page (Services, About, Contact) scroll there without changing the address */
 document.addEventListener("click", e => {
